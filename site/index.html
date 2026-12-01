@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NickMastro.com | Mastro Talks</title>
+<title>Mount Vernon NY News, Opinion &amp; Public Safety | Nick Mastro</title>
 <meta name="description" content="News, commentary and analysis on Mount Vernon, NY from Nick Mastrogiorgio, retired MVPD lieutenant and former PBA president.">
 <link rel="canonical" href="https://nickmastro.com/">
-<meta property="og:title" content="NickMastro.com | Mastro Talks">
+<meta property="og:title" content="Mount Vernon NY News, Opinion &amp; Public Safety | Nick Mastro">
 <meta property="og:description" content="News, commentary and analysis on Mount Vernon, NY from Nick Mastrogiorgio.">
 <meta property="og:image" content="https://nickmastro.com/img/salary-comparison-share.jpg">
 <link rel="icon" href="logo-round.webp">
@@ -34,7 +34,7 @@ h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-heigh
 .mast{background:#fff}
 .mast .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding-block:16px 14px}
 .mast img{width:min(520px,100%);height:auto}
-.mast p{margin:0;color:var(--maroon);font:500 19px/1.3 Oswald,sans-serif;max-width:15em;text-align:right;border-right:4px solid var(--gold);padding-right:14px}
+.mast .tag{margin:0;color:var(--maroon);font:500 19px/1.3 Oswald,sans-serif;max-width:15em;text-align:right;border-right:4px solid var(--gold);padding-right:14px}
 nav{position:sticky;top:0;z-index:5;background:var(--maroon);border-bottom:4px solid var(--gold)}
 nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;color:#fff;text-decoration:none;font:500 16px/1 Oswald,sans-serif;letter-spacing:.02em;padding:15px 14px 13px;min-height:46px;border-bottom:3px solid transparent}
@@ -49,7 +49,7 @@ nav a:hover,nav a:focus-visible{color:var(--gold2);border-bottom-color:var(--gol
 .lead{cursor:pointer}
 .lead .art{aspect-ratio:16/8.5;overflow:hidden;background:var(--maroon);border-bottom:5px solid var(--gold)}
 .lead .art svg{width:100%;height:100%;display:block}
-.lead h1{font-size:clamp(30px,4vw,46px);margin:8px 0 8px}
+.lead h2{font-size:clamp(30px,4vw,46px);margin:8px 0 8px}
 .lead p{color:var(--soft);margin:0 0 6px;font-size:18px}
 .by{font-size:14px;color:var(--soft)}
 .side{border-left:1px solid var(--rule);padding-left:28px}
@@ -155,7 +155,7 @@ dialog::backdrop{background:#1d1112cc}
 dialog{max-width:820px}
 .close{position:sticky;top:10px;display:block;margin:10px 10px -54px auto;z-index:2;background:var(--maroon);color:#fff;border:2px solid var(--gold);border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer}
 @media(max-width:900px){.front{grid-template-columns:minmax(0,1fr)}.side{border-left:0;padding-left:0}.about .wrap,.mv .wrap,.news .wrap{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:600px){.mast .wrap{grid-template-columns:minmax(0,1fr)}.mast p{display:none}.top .wrap span:last-child{display:none}footer .wrap{grid-template-columns:minmax(0,1fr)}body{font-size:16px}}
+@media(max-width:600px){.mast .wrap{grid-template-columns:minmax(0,1fr)}.mast .tag{max-width:none;text-align:left;border-right:0;padding-right:0;font-size:16px}.top .wrap span:last-child{display:none}footer .wrap{grid-template-columns:minmax(0,1fr)}body{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 </style>
 </head>
@@ -163,7 +163,7 @@ dialog{max-width:820px}
 <div class="top"><div class="wrap"><span id="today">Mount Vernon edition</span><span><b>News · Opinion · Community</b></span></div></div>
 <header class="mast"><div class="wrap">
   <a href="#home" aria-label="NickMastro.com home"><img src="logo-wide.webp" alt="NickMastro.com, Mastro Talks" width="1200" height="337"></a>
-  <p>Mount Vernon news, straight talk, and whatever else is on my mind.</p>
+  <h1 class="tag">Mount Vernon, NY news, straight talk, and whatever else is on my mind.</h1>
 </div></header>
 <nav aria-label="Sections"><div class="wrap">
   <a href="#home">Home</a><a href="#mount-vernon">Mount Vernon</a><a href="#latest" data-f="Public Safety">Public Safety</a><a href="#about">About Nick</a><a href="#my-sites">My Sites</a><a href="#contact">Contact</a>
@@ -354,7 +354,7 @@ const thumb=(k,i)=>`<svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid sli
 const art=(p,i)=>p.art==='city'?city():thumb(p.art,i);
 
 const lead=P.find(p=>p.lead),rest=P.filter(p=>!p.lead);
-document.getElementById('lead').innerHTML=`<div class="art${lead.hero?" hero":""}">${lead.hero?`<img src="${esc(lead.hero)}" alt="${esc(lead.heroAlt||"")}">`:city()}</div><span class="flag" style="margin-top:16px">${esc(lead.cat)}</span><h1>${esc(lead.title)}</h1><p>${esc(lead.dek)}</p><div class="by">By Nick Mastrogiorgio · ${esc(lead.date||"")} · ${lead.min} min read</div>`;
+document.getElementById('lead').innerHTML=`<div class="art${lead.hero?" hero":""}">${lead.hero?`<img src="${esc(lead.hero)}" alt="${esc(lead.heroAlt||"")}">`:city()}</div><span class="flag" style="margin-top:16px">${esc(lead.cat)}</span><h2>${esc(lead.title)}</h2><p>${esc(lead.dek)}</p><div class="by">By Nick Mastrogiorgio · ${esc(lead.date||"")} · ${lead.min} min read</div>`;
 document.getElementById('lead').dataset.id=lead.id;
 const row=p=>`<div class="s" tabindex="0" data-id="${p.id}"><span class="flag">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><p>${esc(p.dek)}</p></div>`;
 document.getElementById('top').innerHTML=rest.filter(p=>p.cat==='Public Safety').slice(0,3).map(row).join('');
