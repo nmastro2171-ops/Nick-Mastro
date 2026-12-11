@@ -113,6 +113,9 @@ function page(p, i) {
 ${fontsHead}
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>${css}${pageCss}</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MF4J9JS36G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MF4J9JS36G');</script>
 </head>
 <body>
 ${topBar}
